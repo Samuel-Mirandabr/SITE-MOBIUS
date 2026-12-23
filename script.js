@@ -144,7 +144,7 @@ document.addEventListener('keydown', event => { if (event.key === 'Escape') clos
     phase -= shift;
     if (target !== null) target -= shift;
   }
-  function interact() { resumeAt = performance.now() + 2000; }
+  function interact() { resumeAt = performance.now() + 6000; }
   function goTo(index) {
     if (!step) return;
     const current = phase / step;
@@ -170,7 +170,7 @@ document.addEventListener('keydown', event => { if (event.key === 'Escape') clos
   viewport.addEventListener('pointerdown', event => {
     if (event.button !== 0 || drag) return;
     const card = event.target.closest('.carousel-item');
-    drag = { id: event.pointerId, x: event.clientX, phase, moved: false, card };
+    drag = { id: event.pointerId, x: event.clientX, y: event.clientY, phase, axis: null, card, samples: [[event.timeStamp, event.clientX]] };
     target = null;
     viewport.setPointerCapture(event.pointerId);
     interact();
@@ -178,8 +178,14 @@ document.addEventListener('keydown', event => { if (event.key === 'Escape') clos
   viewport.addEventListener('pointermove', event => {
     if (!drag || event.pointerId !== drag.id) return;
     const distance = event.clientX - drag.x;
-    if (Math.abs(distance) > 5) drag.moved = true;
-    if (drag.moved) {
+    if (!drag.axis) {
+      const vertical = Math.abs(event.clientY - drag.y);
+      if (Math.max(Math.abs(distance), vertical) < 8) return;
+      drag.axis = Math.abs(distance) > vertical ? 'x' : 'y';
+    }
+    if (drag.axis === 'x') {
+      drag.samples.push([event.timeStamp, event.clientX]);
+      while (drag.samples.length > 2 && event.timeStamp - drag.samples[0][0] > 100) drag.samples.shift();
       viewport.classList.add('is-dragging');
       phase = drag.phase - distance;
       draw();
@@ -191,9 +197,14 @@ document.addEventListener('keydown', event => { if (event.key === 'Escape') clos
     drag = null;
     viewport.classList.remove('is-dragging');
     if (viewport.hasPointerCapture(event.pointerId)) viewport.releasePointerCapture(event.pointerId);
-    if (!cancelled && !current.moved && current.card) goTo(Number(current.card.dataset.index));
+    if (!cancelled && !current.axis && current.card) goTo(Number(current.card.dataset.index));
     else if (step) {
-      target = Math.round(phase / step) * step;
+      const sample = current.samples[0];
+      const elapsed = event.timeStamp - sample[0];
+      const velocity = !cancelled && current.axis === 'x' && elapsed > 0 && elapsed < 120
+        ? (event.clientX - sample[1]) / elapsed : 0;
+      const momentum = Math.max(-step * .65, Math.min(step * .65, velocity * 110));
+      target = Math.round((phase - momentum) / step) * step;
       if (motion.matches) { phase = target; target = null; normalize(); draw(); }
       interact();
     }
@@ -210,7 +221,8 @@ document.addEventListener('keydown', event => { if (event.key === 'Escape') clos
   });
   viewport.addEventListener('wheel', event => {
     if (event.ctrlKey || !step || drag) return;
-    const delta = Math.abs(event.deltaX) > Math.abs(event.deltaY) ? event.deltaX : event.deltaY;
+    // A roda vertical continua rolando a página sobre o carrossel.
+    const delta = event.shiftKey ? event.deltaY : event.deltaX;
     if (!delta) return;
     event.preventDefault();
     const unit = event.deltaMode === 1 ? 33 : event.deltaMode === 2 ? viewport.clientWidth : 1;

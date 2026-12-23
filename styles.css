@@ -566,3 +566,38 @@ footer .brand img{width:clamp(120px,8.3vw,212px)}
   }
   .closing-figure::after { background: none; }
 }
+
+/* A imagem ocupa somente a área reservada acima da ficha no celular. */
+@media (max-width: 700px) {
+  .feature-art {
+    flex: none;
+    height: auto;
+    aspect-ratio: 1.35;
+    overflow: hidden;
+  }
+  .feature-art picture {
+    position: absolute;
+    inset: 0;
+    padding: 4% 5%;
+  }
+  .feature-art img {
+    width: 100%;
+    height: 100%;
+    min-height: 0;
+    object-fit: contain;
+  }
+  .feature-copy, .feature-right .feature-copy {
+    position: relative;
+    padding: 22px 6% 32px;
+  }
+  .carousel {
+    --card-width: clamp(145px, 52vw, 230px);
+    --gap: 12px;
+    padding-block: 24px 28px;
+  }
+  .carousel-item {
+    height: calc(var(--card-width) * .85);
+    border-radius: 12px;
+  }
+  .carousel-item.is-center { transform: scale(1.03); }
+}
