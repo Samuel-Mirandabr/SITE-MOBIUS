@@ -1,41 +1,45 @@
 # Mobius
 
-Landing page responsiva de motos elétricas.
+Site institucional da Mobius, com uma vitrine de motos elétricas em Castanhal, PA. A página apresenta os modelos, as vantagens da mobilidade elétrica e os canais de contato da loja.
 
-## Executar
+## O que o site oferece
 
-Dentro da pasta `SITE`, execute
+- Vitrine com imagens dos modelos e consulta pelo WhatsApp.
+- Ofertas e especificações de V8 PRO, FT-03 e X100.
+- Galeria interativa e layout adaptado para celulares e computadores.
+- Endereço da loja, acesso ao mapa e Instagram.
+
+## Executar localmente
+
+Com Python instalado, abra o terminal na raiz do repositório e execute
 
 ```powershell
 python -m http.server 8000
 ```
 
-Abra http://localhost:8000.
+Acesse http://localhost:8000 no navegador.
 
-## Página inicial
+## Publicar na Vercel
 
-A página usa as imagens de destaque em `public/landing/destaque-*.avif` (com
-reserva em `.webp`). O carrossel utiliza as fotos do designer no mesmo formato e
-oferece controles para pausar e trocar a imagem. As animações respeitam a
-preferência de movimento reduzido do sistema.
+1. Envie os arquivos deste repositório ao GitHub.
+2. Importe o repositório na Vercel.
+3. Selecione **Other** em Framework Preset.
+4. Deixe o Build Command vazio e configure Output Directory como `.`.
+5. Clique em **Deploy**.
 
-Os arquivos antigos do visualizador 3D permanecem no projeto como material de
-origem. A página inicial deixou de carregá-los.
+O site é estático e não exige instalação de dependências para funcionar.
 
-## Atualizar as imagens
+## Estrutura
 
-O script `prepare-landing.py` recria os arquivos de `public/landing` a partir da
-pasta `DESIGNER`. Execute na raiz do projeto com Python e Pillow instalados
-
-```powershell
-python SITE/prepare-landing.py
+```text
+index.html    Conteúdo da página e contatos
+styles.css    Aparência e adaptação a diferentes telas
+script.js     Interações, galeria e animações
+public/       Imagens e demais recursos visuais
 ```
 
-Depois de rodar os scripts `prepare-*.py`, execute o otimizador para gerar as
-versões finais exibidas no site: AVIF (mais leve, usado pelos navegadores atuais)
-e WebP otimizado (reserva para navegadores antigos), redimensionados para telas
-retina.
+## Atualizar conteúdo
 
-```powershell
-python SITE/optimize-images.py
-```
+Edite `index.html` para alterar modelos, preços, especificações e contatos. As imagens usadas na vitrine ficam em `public/landing`. Para ajustes visuais, edite `styles.css`.
+
+Após enviar as alterações ao repositório conectado à Vercel, confira a nova publicação no painel da plataforma.
