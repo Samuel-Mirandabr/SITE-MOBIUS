@@ -1,0 +1,42 @@
+{
+  "source": "V8_PRO_pecas_pintadas.glb",
+  "convention": "meters, Y up, front +Z, drive side on -X (right side of the bike)",
+  "wheel_offsets": {
+    "wheel_rear": [
+      0.0,
+      0.3,
+      -0.51926
+    ],
+    "wheel_front": [
+      0.0,
+      0.3,
+      0.53074
+    ]
+  },
+  "lods": {
+    "lod0": {
+      "file": "v8pro_lod0.glb",
+      "bytes": 2349812,
+      "triangles": 67398,
+      "meshes": 24,
+      "materials": 27,
+      "textures": 9
+    },
+    "lod1": {
+      "file": "v8pro_lod1.glb",
+      "bytes": 1214988,
+      "triangles": 28813,
+      "meshes": 24,
+      "materials": 27,
+      "textures": 9
+    },
+    "lod2": {
+      "file": "v8pro_lod2.glb",
+      "bytes": 520428,
+      "triangles": 9891,
+      "meshes": 24,
+      "materials": 27,
+      "textures": 9
+    }
+  }
+}
